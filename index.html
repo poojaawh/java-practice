@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Java Assessment Environment — Bluebook Style</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header>
+  <div class="header-left">
+    <span class="badge" id="headerBadge">JAVA PRACTICE</span>
+    <span class="exam-title" id="headerTitle">Grade 7 — Class Design, Types & Methods</span>
+  </div>
+
+  <div class="header-center">
+    <span id="timerDisplay">45:00</span>
+    <button class="timer-btn" onclick="toggleTimer()" id="timerToggleBtn">Hide</button>
+  </div>
+
+  <div class="header-right">
+    <input type="text" id="studentName" class="student-input" placeholder="Enter Student Name..." oninput="saveState()">
+    <button class="btn-clear" onclick="clearAllSession()" title="Clear answers for next student">New Student</button>
+    <button class="btn-submit" onclick="exportSubmission()">Finish & Download PDF</button>
+  </div>
+</header>
+
+<div class="workspace">
+  <!-- Left Side: Question -->
+  <div class="question-pane">
+    <div class="pane-topbar">
+      <span id="qLabel">Question 1 of 6</span>
+      <button class="flag-btn" id="flagBtn" onclick="toggleFlag()">⚑ Mark for Review</button>
+    </div>
+    <div class="question-content" id="questionContent"></div>
+  </div>
+
+  <!-- Right Side: Code Editor or MCQ Options -->
+  <div class="editor-pane">
+    <div class="editor-topbar">
+      <span id="editorHeaderTitle">Solution.java</span>
+      <div class="editor-actions" id="codeActions">
+        <button class="btn-small" onclick="resetStarterCode()">↺ Reset Starter Code</button>
+      </div>
+    </div>
+
+    <!-- Code Editor View -->
+    <div class="code-container" id="codeContainer">
+      <div class="line-numbers" id="lineNumbers">1</div>
+      <textarea id="codeEditor" class="code-editor" spellcheck="false" placeholder="// Write your Java code or answer here..."></textarea>
+    </div>
+
+    <!-- MCQ View -->
+    <div class="mcq-box" id="mcqContainer" style="display:none;"></div>
+  </div>
+</div>
+
+<footer>
+  <div class="q-pills" id="qPills"></div>
+  <div class="nav-buttons">
+    <button class="btn-nav" id="prevBtn" onclick="changeQuestion(-1)">← Previous</button>
+    <button class="btn-nav" id="nextBtn" onclick="changeQuestion(1)">Next →</button>
+  </div>
+</footer>
+
+<div id="printReport"></div>
+
+<!-- Load Test Data First, Then App Engine -->
+<script src="questions.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
