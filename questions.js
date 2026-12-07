@@ -7,8 +7,7 @@ const EXAM_CONFIG = {
   durationMinutes: 45,
   storageKeyPrefix: "grade7_java_test1",
   // PASTE YOUR GOOGLE APPS SCRIPT WEB APP URL BETWEEN THE QUOTES BELOW:
-  https://script.google.com/macros/s/AKfycbxG-jULp4DHSwdXGwrbuBR8XAvpzBkqIGXI2ZymjzsUYmTijS72CHNO6fP8o87Hj_f85w/exec
-  googleSheetWebAppUrl: ""
+  googleSheetWebAppUrl: "https://script.google.com/macros/s/AKfycbxG-jULp4DHSwdXGwrbuBR8XAvpzBkqIGXI2ZymjzsUYmTijS72CHNO6fP8o87Hj_f85w/exec"
 };
 
 const QUESTIONS = [
